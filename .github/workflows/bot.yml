@@ -1,11 +1,12 @@
 {"name": "Oran Takip",
  "on": {"schedule": [{"cron": "*/5 * * * *"}], "workflow_dispatch": {}},
  "concurrency": {"group": "oran-takip", "cancel-in-progress": false},
- "permissions": {"contents": "read"},
+ "permissions": {"contents": "write"},
  "jobs": {"tara": {"runs-on": "ubuntu-latest", "timeout-minutes": 6,
   "steps": [
    {"uses": "actions/checkout@v4"},
    {"uses": "actions/cache/restore@v4", "with": {"path": "state.json", "key": "state-yok", "restore-keys": "state-"}},
    {"name": "Calistir", "run": "python3 orantakip.py", "env": {"TOKEN": "${{ secrets.TOKEN }}", "CHAT_ID": "${{ secrets.CHAT_ID }}"}},
+   {"name": "Kayit", "run": "git config user.name github-actions\ngit config user.email github-actions@users.noreply.github.com\ngit add kayit.jsonl\ngit diff --cached --quiet || (git commit -m kayit && git pull --rebase && git push)"},
    {"if": "always()", "uses": "actions/cache/save@v4", "with": {"path": "state.json", "key": "state-${{ github.run_id }}-${{ github.run_attempt }}"}}
   ]}}}
