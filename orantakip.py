@@ -4,8 +4,8 @@ import time
 import urllib.request
 import urllib.parse
 
-TOKEN = os.environ["TOKEN"]
-CHAT_ID = os.environ["CHAT_ID"]
+TOKEN = os.environ["9107451716:AAHsflRRaQD1iKJTbn4epOHNyZDSXq0sZtM"]
+CHAT_ID = os.environ["1008053665"]
 URL = "https://bulten.nesine.com/api/bulten/getprebultenfull"
 DOSYA = "state.json"
 KAYIT = "kayit.jsonl"
